@@ -31,7 +31,7 @@ taking over the other `.conf` files of a project.
 - **Completion from the real directive catalog**, not a hand-picked
   shortlist: 940 directives across 94 modules, parsed from nginx.org's own
   documentation index, so suggestions are directives that actually exist.
-- **No network access and no analytics.** The plugin asks for a rating
+- **No network calls and no analytics from the plugin.** It asks for a rating
   once, after 15 accepted completions, with a permanent "Don't ask again".
 
 ## Usage

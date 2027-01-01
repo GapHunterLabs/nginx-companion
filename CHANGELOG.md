@@ -6,6 +6,16 @@
 
 ## [0.1.5]
 
+### Added
+
+- **Error reports reach me.** When the IDE shows an error or a freeze that
+  comes from this plugin, it can send a report to JetBrains Marketplace,
+  where I read it to fix the plugin: from its error dialog, or on its own
+  where the IDE's automatic error reporting is on. IntelliJ IDEA 2026.3.2
+  turns that on by default until you turn it off. The IDE builds and sends
+  the report; the plugin itself still makes no network calls. `PRIVACY.md`
+  lists what a report carries.
+
 ### Changed
 
 - **The rating prompt no longer keeps file paths.** Its local counter now
