@@ -4,11 +4,15 @@
 
 ## [Unreleased]
 
+## [0.1.5]
+
 ### Changed
 
-- The rating prompt's local counter keeps one-way fingerprints of findings
-  instead of their file paths, and deletes the list that earlier versions
-  kept.
+- **The rating prompt no longer keeps file paths.** Its local counter now
+  stores one-way fingerprints of the completions it has counted, and it
+  deletes the list of file paths that 0.1.3 and 0.1.4 kept in the IDE's
+  settings. That list never left your machine.
+- New plugin icon.
 - `PRIVACY.md` describes the values the plugin keeps in the IDE's local
   settings.
 
@@ -71,7 +75,8 @@
   `nginx.conf`, `mime.types`, etc.) as nginx config when its content
   actually looks like one. It never claims every `.conf` file on disk.
 
-[Unreleased]: https://github.com/GapHunterLabs/nginx-companion/compare/0.1.4...HEAD
+[Unreleased]: https://github.com/GapHunterLabs/nginx-companion/compare/0.1.5...HEAD
+[0.1.5]: https://github.com/GapHunterLabs/nginx-companion/compare/0.1.4...0.1.5
 [0.1.4]: https://github.com/GapHunterLabs/nginx-companion/compare/0.1.3...0.1.4
 [0.1.3]: https://github.com/GapHunterLabs/nginx-companion/compare/0.1.2...0.1.3
 [0.1.2]: https://github.com/GapHunterLabs/nginx-companion/compare/0.1.1...0.1.2
