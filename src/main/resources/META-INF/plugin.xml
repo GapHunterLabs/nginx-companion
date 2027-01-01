@@ -10,12 +10,16 @@
         <p>Completion is backed by the real, official catalog of nginx directives (940 directives
         across 94 modules, from nginx.org's own documentation index), so suggestions are directives
         that actually exist, not a hand-picked shortlist.</p>
-        <p>Free. No network access, no analytics, no telemetry.</p>
+        <p>Free. No telemetry and no network calls from the plugin itself. Error reports about this
+        plugin go through the IDE to JetBrains Marketplace, from the error dialog or automatically
+        where the IDE's automatic error reporting is on (on by default in IntelliJ IDEA 2026.3.2
+        until you turn it off).</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
         <notificationGroup id="Nginx Companion" displayType="BALLOON"/>
         <fileType name="Nginx Config" implementationClass="dev.gaphunter.nginxcompanion.lang.NginxFileType"
                    fieldName="INSTANCE" language="Nginx" order="first"/>
