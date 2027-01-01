@@ -12,6 +12,15 @@
 - `PRIVACY.md` describes the values the plugin keeps in the IDE's local
   settings.
 
+### Fixed
+
+- **An IDE error when another nginx plugin is installed.** This plugin
+  named its editor colors `NGINX_VARIABLE`, `NGINX_COMMENT` and so on.
+  Those names are shared by the whole IDE, and another nginx plugin uses
+  `NGINX_VARIABLE` with another default, so the IDE reported "was already
+  registered with the other fallback attribute key". The names now carry
+  the name of this plugin.
+
 ## [0.1.4]
 
 ### Fixed
