@@ -17,13 +17,12 @@ taking over the other `.conf` files of a project.
 
 ## How it works
 
-- **Content-based detection, not extension-based.** `.conf` is used by
-  Apache, Redis, systemd, and dozens of other tools. The plugin only
-  treats a file as nginx config when its content actually looks like
-  nginx syntax (brace blocks + semicolon-terminated statements +
-  nginx-specific directive names, and explicitly not Apache's
-  `<VirtualHost>`-style syntax). It never claims every `.conf` file on
-  disk.
+- **Detection by content, not by extension.** `.conf` is used by Apache,
+  Redis, systemd, and dozens of other tools. Nine file names that nginx
+  ships with, such as `nginx.conf` and `mime.types`, are always read as
+  nginx. Any other file has to look like it: braces, semicolons and at
+  least two nginx directives, and none of Apache's markers, such as
+  `<VirtualHost>`. It never claims every `.conf` file on disk.
 - **A hand-rolled lexer, not a grammar library.** nginx's syntax is small
   and stable: comments, quoted strings, `$variables`, braces, semicolons,
   and bare words. A manual scanner is simpler and lighter than pulling in
