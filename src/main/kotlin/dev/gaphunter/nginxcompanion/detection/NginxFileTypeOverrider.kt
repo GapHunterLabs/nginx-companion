@@ -9,9 +9,8 @@ import java.nio.charset.StandardCharsets
 
 /**
  * Only overrides files that already look like nginx config by content
- * (see [NginxConfigDetector]) — never claims every `.conf` file the way
- * the incumbent's forced takeover was reported to. An opt-in heuristic,
- * not an extension claim.
+ * (see [NginxConfigDetector]), never every `.conf` file: a heuristic on
+ * the content, not a claim on the extension.
  */
 class NginxFileTypeOverrider : FileTypeRegistry.FileTypeDetector {
 
@@ -19,7 +18,4 @@ class NginxFileTypeOverrider : FileTypeRegistry.FileTypeDetector {
         val sample = firstCharsIfText?.toString() ?: String(firstBytes.toBytes(), StandardCharsets.UTF_8)
         return if (NginxConfigDetector.isNginxConfig(file.name, sample)) NginxFileType else null
     }
-
-    @Deprecated("Overrides a deprecated platform member; still the correct hook for cache invalidation.")
-    override fun getVersion(): Int = 2
 }
