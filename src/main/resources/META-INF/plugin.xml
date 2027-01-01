@@ -4,12 +4,13 @@
     <name>Nginx Companion</name>
     <vendor>Gap Hunter Labs</vendor>
     <description><![CDATA[
-        <p>Syntax highlighting and directive completion for nginx config files —
-        opt-in by content, not by hijacking every <code>.conf</code> file on disk.</p>
+        <p>Syntax highlighting and directive completion for nginx config files. A <code>.conf</code>
+        file is treated as nginx only when its content looks like nginx, so the config files of other
+        tools stay as they are.</p>
         <p>Completion is backed by the real, official catalog of nginx directives (940 directives
         across 94 modules, from nginx.org's own documentation index), so suggestions are directives
         that actually exist, not a hand-picked shortlist.</p>
-        <p>Free. No license nags, no analytics, no telemetry prompts, no lockups on unrelated edits.</p>
+        <p>Free. No network access, no analytics, no telemetry.</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>

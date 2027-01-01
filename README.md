@@ -1,47 +1,44 @@
 # Nginx Companion
 
-IntelliJ-family plugin. Syntax highlighting and directive completion for
-nginx config files.
+Syntax highlighting and directive completion for nginx config files, in
+IntelliJ IDEA and the other JetBrains IDEs. Free, with no account and no
+telemetry.
 
-![Nginx Companion: nginx config highlighting and directive completion, with no paid tier](docs/media/hero.gif)
+![Nginx Companion: nginx config highlighting and directive completion](docs/media/hero.gif)
 
 On its own: [Directive completion](docs/media/01-completion.gif)
 
 ## Why it exists
 
-Born from real evidence in JetBrains Marketplace reviews, not
-assumptions: the leading nginx plugin's paid tier (254K+ downloads) has
-recent complaints of locking up the IDE "even on non-nginx related
-edits," and of the free tier repeatedly prompting for analytics/tracking
-consent on every startup regardless of how many times the user declines.
-The historical free alternative has been abandoned since 2019.
+An nginx config is easy to get wrong and hard to read as plain text: one
+misspelled directive stops the server from starting. I wanted the
+directives colored and completed in the IDE I already have open, without
+taking over the other `.conf` files of a project.
 
-## Why built this way
+## How it works
 
 - **Content-based detection, not extension-based.** `.conf` is used by
   Apache, Redis, systemd, and dozens of other tools. The plugin only
   treats a file as nginx config when its content actually looks like
   nginx syntax (brace blocks + semicolon-terminated statements +
   nginx-specific directive names, and explicitly not Apache's
-  `<VirtualHost>`-style syntax) — never by claiming every `.conf` file on
-  disk. That is the direct fix for "hijacks files it shouldn't."
+  `<VirtualHost>`-style syntax). It never claims every `.conf` file on
+  disk.
 - **A hand-rolled lexer, not a grammar library.** nginx's syntax is small
   and stable: comments, quoted strings, `$variables`, braces, semicolons,
   and bare words. A manual scanner is simpler and lighter than pulling in
   a parser-generator dependency for a grammar this size.
 - **Completion from the real directive catalog**, not a hand-picked
-  shortlist — parsed from nginx.org's own documentation index (940
-  directives across 94 modules), so suggestions are directives that
-  actually exist.
-- **No network access, no analytics, no license prompts.** Free, and
-  built specifically not to repeat the incumbent's "won't stop asking"
-  complaint.
+  shortlist: 940 directives across 94 modules, parsed from nginx.org's own
+  documentation index, so suggestions are directives that actually exist.
+- **No network access and no analytics.** The plugin asks for a rating
+  once, after 15 accepted completions, with a permanent "Don't ask again".
 
 ## Usage
 
 Open any file that looks like an nginx config (`nginx.conf`, files under
 `sites-available/`/`conf.d/`, etc.) and directive names get highlighted
-and auto-completed automatically — no configuration needed.
+and auto-completed automatically. No configuration needed.
 
 ## Support
 
@@ -57,6 +54,14 @@ and auto-completed automatically — no configuration needed.
 ./gradlew buildPlugin    # generates build/distributions/*.zip
 ./gradlew verifyPlugin   # checks compatibility against real IDEs
 ```
+
+## Support this project
+
+If this tool saved you time, a star on GitHub helps other developers find it: https://github.com/GapHunterLabs/nginx-companion
+
+If you want to help keep it free and maintained, you can buy me a coffee:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/gaphunterl1)
 
 ## License
 
