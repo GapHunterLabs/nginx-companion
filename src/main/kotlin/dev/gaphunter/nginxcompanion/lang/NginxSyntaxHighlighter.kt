@@ -11,21 +11,25 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.tree.IElementType
 
+/**
+ * The name of a color key is shared by the whole IDE, so every name here starts with the name of this plugin. With a plain
+ * name such as NGINX_VARIABLE, the IDE reports an error as soon as another plugin has registered it with another default.
+ */
 object NginxHighlighterColors {
     val COMMENT: TextAttributesKey =
-        createTextAttributesKey("NGINX_COMMENT", DefaultLanguageHighlighterColors.LINE_COMMENT)
+        createTextAttributesKey("NGINX_COMPANION_COMMENT", DefaultLanguageHighlighterColors.LINE_COMMENT)
     val STRING: TextAttributesKey =
-        createTextAttributesKey("NGINX_STRING", DefaultLanguageHighlighterColors.STRING)
+        createTextAttributesKey("NGINX_COMPANION_STRING", DefaultLanguageHighlighterColors.STRING)
     val VARIABLE: TextAttributesKey =
-        createTextAttributesKey("NGINX_VARIABLE", DefaultLanguageHighlighterColors.INSTANCE_FIELD)
+        createTextAttributesKey("NGINX_COMPANION_VARIABLE", DefaultLanguageHighlighterColors.INSTANCE_FIELD)
     val BRACES: TextAttributesKey =
-        createTextAttributesKey("NGINX_BRACES", DefaultLanguageHighlighterColors.BRACES)
+        createTextAttributesKey("NGINX_COMPANION_BRACES", DefaultLanguageHighlighterColors.BRACES)
     val SEMICOLON: TextAttributesKey =
-        createTextAttributesKey("NGINX_SEMICOLON", DefaultLanguageHighlighterColors.SEMICOLON)
+        createTextAttributesKey("NGINX_COMPANION_SEMICOLON", DefaultLanguageHighlighterColors.SEMICOLON)
     val KNOWN_DIRECTIVE: TextAttributesKey =
-        createTextAttributesKey("NGINX_KNOWN_DIRECTIVE", DefaultLanguageHighlighterColors.KEYWORD)
+        createTextAttributesKey("NGINX_COMPANION_KNOWN_DIRECTIVE", DefaultLanguageHighlighterColors.KEYWORD)
     val BAD_CHARACTER: TextAttributesKey =
-        createTextAttributesKey("NGINX_BAD_CHARACTER", HighlighterColors.BAD_CHARACTER)
+        createTextAttributesKey("NGINX_COMPANION_BAD_CHARACTER", HighlighterColors.BAD_CHARACTER)
 }
 
 class NginxSyntaxHighlighter : SyntaxHighlighterBase() {

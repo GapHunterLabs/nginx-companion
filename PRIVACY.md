@@ -1,6 +1,6 @@
-# Privacy Policy — Nginx Companion
+# Privacy Policy: Nginx Companion
 
-**Effective date:** 2026-10-06
+**Effective date:** 2027-01-01
 
 Nginx Companion is a Gap Hunter Labs plugin for IntelliJ Platform IDEs.
 This policy is short because the plugin's design makes it short: there
@@ -9,18 +9,19 @@ is nothing to disclose beyond what's below.
 ## What this plugin collects
 
 **Nothing.** Nginx Companion does not collect, transmit, or sell
-any data — no source code, no file contents, no usage analytics, no
+any data: no source code, no file contents, no usage analytics, no
 telemetry, no crash reports, no personally identifiable information.
 
 ## What it keeps on your machine
 
 To decide when to show its one-time rating prompt, the plugin keeps two values
 in the IDE's own settings on your computer: whether you have answered the
-prompt, and a list of up to 500 findings it has already counted. Until the
-next release, each entry in that list is the file path and line of a finding,
-sometimes with its message. From the next release on, each entry is a one-way
-fingerprint that cannot be turned back into a path, and the old list is
-deleted. None of this is ever sent anywhere.
+prompt, and a list of up to 500 accepted completions it has already counted.
+Each entry in that list is a one-way fingerprint that cannot be turned back
+into a path. Versions 0.1.3 and 0.1.4 kept the file path, the position and the
+directive of each completion instead. Since 0.1.5 the plugin deletes that
+older list the first time it counts a completion, whether or not you have
+answered the prompt. None of this is ever sent anywhere.
 
 ## Network access
 
